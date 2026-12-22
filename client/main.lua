@@ -310,7 +310,7 @@ if Config.Command then
     RegisterCommand(Config.Command, function() if state then endDuty() else startDuty() end end, false)
 end
 RegisterCommand(Config.AcceptCommand, function()
-    if not state or myCall() or IsEntityDead(PlayerPedId()) then return end
+    if not state or myCall() or IsNuiFocused() or IsEntityDead(PlayerPedId()) then return end
     local c = openCall()
     if c then call('accept', c.id) end
 end, false)

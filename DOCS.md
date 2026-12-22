@@ -56,7 +56,7 @@ Needs rsg-reputation. Every paid revive gives `Config.Reputation.revive` (3) poi
 | `LogHire`, `LogDuty`, `LogRevive`, `LogAi` | Discord log switches |
 
 ## Commands
-`/medduty` goes on duty at a hospital and off duty anywhere. `/medaccept` (key G) takes the oldest open call. `/medcancel` hands it back.
+`/medduty` goes on duty at a hospital and off duty anywhere. `/medaccept` (key G) takes the oldest open call; it does nothing while a page such as the phone is open. `/medcancel` hands it back.
 
 ## Exports
 Client: `IsOnDuty()`. Server: `IsOnDuty(src)`, and `GetMedics()` with the server ids of the medics who are available.
