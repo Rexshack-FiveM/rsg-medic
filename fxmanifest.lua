@@ -2,7 +2,7 @@ fx_version 'cerulean'
 game 'gta5'
 name 'rsg-medic'
 author 'RexShack'
-version '1.1.0'
+version '1.1.1'
 repository 'https://github.com/Rexshack-FiveM/rsg-medic'
 description 'RSG medic job for FiveM for GTA V Enhanced: players revive the fallen, and an AI medic comes when no player medic is on duty'
 shared_scripts { '@rsg-core/shared/locale.lua', '@rsg-core/shared/callback.lua', 'shared/config.lua' }

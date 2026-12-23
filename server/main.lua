@@ -212,10 +212,10 @@ local function endDuty(src, reason, now)
     if not s then return false end
     duty[src] = nil
     releaseBy(src)
+    TriggerClientEvent('rsg-medic:client:duty', src, nil) -- also at the character screen, where the player stays connected
     if now then
         remove(s.veh)
     else
-        TriggerClientEvent('rsg-medic:client:duty', src, nil)
         notify(src, reason, reason == 'duty_ended' and 'success' or 'warn')
         if s.done > 0 then notify(src, 'duty_summary', 'info', 'money', s.done, s.total) end
         SetTimeout(6000, function() remove(s.veh) end)
