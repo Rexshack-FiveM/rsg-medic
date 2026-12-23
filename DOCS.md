@@ -76,5 +76,8 @@ The AI medic is run by the patient's own game, so the server only accepts its re
 Uses the shared webhook system of rsg-core, channel `medic`. Set `set rsg_webhook_medic "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
 Events: `hire`, `duty`, `revive`, `ai` (`Config.LogHire`, `LogDuty`, `LogRevive`, `LogAi`). Use `/webhooktest medic` to check it.
 
+## 1.1.0: job centre
+With rsg-jobcentre running, signing up sends an application, and finished work counts for the weekly job report. Without it everything works as before. Requires rsg-core 2.16.0.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store

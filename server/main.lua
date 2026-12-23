@@ -231,6 +231,7 @@ guarded('hire', function(src)
     if not Config.OpenHiring then return fail('err_closed') end
     if core:IsDead(src) or not atDoor(src) then return fail('err_counter') end
     if core:HasJob(src, Config.Job) then return fail('err_switch') end
+    if Employment.Apply(src, Config.Job) then return { ok = true } end -- rsg-jobcentre decides who gets the job
     if core:JobLimitReached(src, Config.Job) then return fail('err_limit') end
     if not core:SetJob(src, Config.Job, Config.Grade) then return fail('err_generic') end
     log(Config.LogHire, 'hire', { src = src, title = 'Hired as a medic', level = 'info' })
@@ -307,6 +308,7 @@ end
 -- Honest work: reputation through rsg-reputation when it runs. In its own thread, so the job never waits for it.
 local function addReputation(src)
     local rep = Config.Reputation
+    Employment.Work(src, Config.Job, 1) -- counts for the weekly job report of rsg-jobcentre
     if not rep or (rep.revive or 0) <= 0 or GetResourceState('rsg-reputation') ~= 'started' then return end
     CreateThread(function()
         local ok, err = pcall(function() exports['rsg-reputation']:Add(src, rep.track, rep.revive, 'job_medic') end)
